@@ -21,14 +21,12 @@ def scan_tcp(ip_nom:str):
         return
 
     try :
-        for port in range(1, 1024):
-            
-            with socket.socket(family=socket.AF_INET, type=socket.SOCK_STREAM) as s:
-                s.settimeout(0.2)
-                resultat = s.connect_ex((ip, port))
-                if resultat == 0 :
-                    print(f"--> Port {port}/TCP ouvert. \n")
-                print(port)
+        with socket.socket(family=socket.AF_INET, type=socket.SOCK_STREAM) as s:
+            s.settimeout(0.2)
+            resultat = s.connect_ex((ip, port))
+            if resultat == 0 :
+                print(f"--> Port {port}/TCP ouvert. \n")
+            print(port)
         print("Scan completed successfully")
 
     except KeyboardInterrupt:
