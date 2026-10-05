@@ -1,6 +1,16 @@
 import socket
 import time
+from concurrent.futures import ThreadPoolExecutor
 import sys
+
+def scan_port(ip_nom:str, port:int):
+    with socket.socket(family=socket.AF_INET, type=socket.SOCK_STREAM) as s:
+        if s.connect_ex == 0 :
+            return port
+    return None
+
+
+port = range(1,1024)
 
 def scan_tcp(ip_nom:str):
     try: 
@@ -11,7 +21,7 @@ def scan_tcp(ip_nom:str):
         return
 
     try :
-        for port in range(135, 1024):
+        for port in range(1, 1024):
             
             with socket.socket(family=socket.AF_INET, type=socket.SOCK_STREAM) as s:
                 s.settimeout(0.2)
